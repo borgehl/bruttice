@@ -5,6 +5,7 @@ import AdminDashboardDaySection from '../components/features/AdminDashboardDaySe
 import AdminIngestRuns from '../components/features/AdminIngestRuns';
 import AdminInbox from '../components/features/AdminInbox';
 import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import { fetchAdminDashboard, submitVote } from '../services/api';
 import Skeleton from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
@@ -16,7 +17,8 @@ import { isDashboardView, type DashboardView } from '../utils/adminView';
 import type { AdminDashboard } from '../types/event';
 
 export default function AdminDashboardPage() {
-  const { isAuthenticated, isLoading: authLoading, logout, checkSession } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
+  const { logout } = useAuthStore();
   const [dashboard, setDashboard] = useState<AdminDashboard | null>(null);
   const [loading, setLoading] = useState(true);
   // the dashboard could not be loaded at all, or a later action failed while it is on screen
@@ -31,16 +33,6 @@ export default function AdminDashboardPage() {
   const viewParam = searchParams.get('view');
   const tab: DashboardView = isDashboardView(viewParam) ? viewParam : 'events';
   const navigate = useNavigate();
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     async function loadDashboard() {

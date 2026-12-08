@@ -9,31 +9,26 @@ import { toLoadError } from '../../../utils/loadError';
 import { fieldClass, primaryButtonClass } from '../../ui/Field';
 import { displayAge } from '../../../utils/age';
 import { displayTag } from '../../../utils/tag';
+import { hasDraft, nextEventForm, type AddEventFormData } from '../../../utils/eventForm';
+
+export type { AddEventFormData };
 
 const defaultTags = ['music', 'comedy', 'community', 'literature', 'diy', 'art', 'sports', 'film', 'free', 'recurring'];
 const defaultAgeOptions = ['all-ages', '16+', '18+', '21+', 'unknown'];
-
-export interface AddEventFormData {
-  title: string;
-  link: string;
-  venue: string;
-  region: string;
-  age: string;
-  date: string;
-  startTime: string;
-  doorsTime: string;
-  coverCost: string;
-  tags: string[];
-  email?: string;
-}
 
 interface AddEventFormProps {
   isAdmin?: boolean;
   onSubmit: (data: AddEventFormData) => Promise<void>;
   onLoadError?: (error: string) => void;
+  // fields to start with. Read once, give the form a new key to fill it again.
+  initialValues?: Partial<AddEventFormData>;
+  // after a submit, keep what the next event is likely to share instead of emptying the form
+  keepOnSubmit?: boolean;
+  // told whether something was typed that has not been submitted
+  onDraftChange?: (draft: boolean) => void;
 }
 
-export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError }: AddEventFormProps) {
+export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, initialValues, keepOnSubmit = false, onDraftChange }: AddEventFormProps) {
   const [options, setOptions] = useState<FilterOptions | null>(null);
   const [venues, setVenues] = useState<Venue[]>([]);
   const [venuesLoading, setVenuesLoading] = useState(true);
@@ -52,7 +47,15 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError }:
     coverCost: '',
     tags: [],
     email: '',
+    ...initialValues,
   });
+
+  const draft = hasDraft(formData);
+  useEffect(() => {
+    onDraftChange?.(draft);
+  }, [draft, onDraftChange]);
+
+  const initialAge = initialValues?.age;
 
   useEffect(() => {
     async function loadOptions() {
@@ -65,19 +68,19 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError }:
           setOptions(filterData);
           setVenues(venueData);
           if (venueData.length > 0) {
-            setFormData((prev) => ({ ...prev, venue: venueData[0].name }));
+            setFormData((prev) => ({ ...prev, venue: prev.venue || venueData[0].name }));
           }
           if (filterData.regions.length > 0) {
-            setFormData((prev) => ({ ...prev, region: filterData.regions[0].name }));
+            setFormData((prev) => ({ ...prev, region: prev.region || filterData.regions[0].name }));
           }
           if (filterData.ages.length > 0) {
-            setFormData((prev) => ({ ...prev, age: filterData.ages[0].name }));
+            setFormData((prev) => ({ ...prev, age: initialAge ?? filterData.ages[0].name }));
           }
         } else {
           const venueData = await fetchSubmissionVenues();
           setVenues(venueData);
           if (venueData.length > 0) {
-            setFormData((prev) => ({ ...prev, venue: venueData[0].name }));
+            setFormData((prev) => ({ ...prev, venue: prev.venue || venueData[0].name }));
           }
         }
       } catch (err) {
@@ -91,7 +94,7 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError }:
     }
 
     loadOptions();
-  }, [isAdmin, onLoadError]);
+  }, [isAdmin, onLoadError, initialAge]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -101,7 +104,7 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError }:
     try {
       await onSubmit(formData);
       // Reset form on success
-      setFormData({
+      setFormData(keepOnSubmit ? nextEventForm(formData) : {
         title: '',
         link: '',
         venue: venues[0]?.name ?? '',

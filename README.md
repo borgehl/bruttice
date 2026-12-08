@@ -129,7 +129,7 @@ For your own icons and web manifest, mount a directory of files at `/usr/share/n
 
 | Command              | What it does                                                                                                                                                                                                                 |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make up-demo`       | Builds and starts the stack with example venues and events at http://localhost:8080. Admin: `admin@example.com` / `demo-password`. Uses `demo/env` and `demo/config.yaml`, so your own `.env` and `config.yaml` are not read |
+| `make up-demo`       | Builds and starts the stack with example venues and events at http://localhost:8080. Admin: `a@b.c` / `pass`. Uses `demo/env` and `demo/config.yaml`, so your own `.env` and `config.yaml` are not read |
 | `make up`            | Builds and starts the stack from your own `.env` and `apps/backend/config.yaml`                                                                                                                                              |
 | `make down-demo`     | Stops the demo and keeps its data                                                                                                                                                                                            |
 | `make clean`         | Removes the containers and database volumes of the demo and of `make up`. Nothing else in Docker is touched                                                                                                                  |
@@ -168,13 +168,15 @@ Log in at `/admin` with the credentials from `admin-accounts` in `config.yaml`. 
 
 ## Event tags and flags
 
-Event descriptions can embed structured flags. The helpers in `packages/go-pkg/platform/util` (`ParseTagsFromStr`, `ParseLocationFromStr`, `ParseAge`) read them, so a scraper turns them into tags, a region and an age group:
+Event descriptions can embed structured flags. The helpers in `packages/go-pkg/platform/util` (`ParseTagsFromStr`, `ParseLocationFromStr`, `ParseAge`, `ParseURL`, `ParseFlyer`) read them, so a scraper turns them into tags, a region, an age group, a link and a flyer:
 
-| Flag syntax                     | Effect                                             |
-| ------------------------------- | -------------------------------------------------- |
-| `bruttice-tags:rock:live-music` | Attaches tags `rock` and `live-music` to the event |
-| `bruttice-loc:downtown`         | Sets the event's region                            |
-| `bruttice-ages:18+`             | Sets the age restriction                           |
+| Flag syntax                                  | Effect                                             |
+| -------------------------------------------- | -------------------------------------------------- |
+| `bruttice-tags:rock:live-music`              | Attaches tags `rock` and `live-music` to the event |
+| `bruttice-loc:downtown`                      | Sets the event's region                            |
+| `bruttice-ages:18+`                          | Sets the age restriction                           |
+| `bruttice-url:https://example.com/show`      | Sets the event's link                              |
+| `bruttice-flyer:https://example.com/art.jpg` | Sets the event's flyer, a direct link to an image  |
 
 These are useful when scraping venues whose event pages embed this metadata in the description field.
 
