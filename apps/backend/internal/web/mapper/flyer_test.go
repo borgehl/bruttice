@@ -1,9 +1,11 @@
 package mapper
 
 import (
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/borgehl/bruttice/apps/backend/internal/web/dto"
 	"github.com/borgehl/bruttice/packages/go-pkg/ingest"
 	"github.com/borgehl/bruttice/packages/go-pkg/models"
 	"github.com/borgehl/bruttice/packages/go-pkg/platform/configx"
@@ -23,6 +25,40 @@ func TestFlyerURL(t *testing.T) {
 		if got := FlyerURL(in); got != want {
 			t.Errorf("FlyerURL(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestAdminFlyerURL(t *testing.T) {
+	uploaded := UploadedFlyerPath + strings.Repeat("0f", 32)
+	cases := map[string]string{
+		uploaded:                         uploaded,
+		" " + uploaded + " ":             uploaded,
+		"https://x.example/a.jpg":        "https://x.example/a.jpg",
+		uploaded + "/../admin/dashboard": "",
+		UploadedFlyerPath + "nope":       "",
+		"/api/admin/dashboard":           "",
+		"//x.example" + uploaded:         "",
+	}
+	for in, want := range cases {
+		if got := AdminFlyerURL(in); got != want {
+			t.Errorf("AdminFlyerURL(%q) = %q, want %q", in, got, want)
+		}
+	}
+	// only an admin can use an uploaded flyer
+	if got := FlyerURL(uploaded); got != "" {
+		t.Errorf("FlyerURL(%q) = %q", uploaded, got)
+	}
+}
+
+func TestAdminAddEventFlyer(t *testing.T) {
+	uploaded := UploadedFlyerPath + strings.Repeat("a", 64)
+	req := dto.AdminAddEventRequest{Title: "T", Date: "2030-01-10", StartTime: "19:00", FlyerURL: uploaded}
+	event, err := AdminAddEventRequest(req, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if event.FlyerURL != uploaded {
+		t.Errorf("flyer = %q", event.FlyerURL)
 	}
 }
 

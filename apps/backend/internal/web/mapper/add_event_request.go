@@ -3,6 +3,7 @@ package mapper
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"strings"
 	"time"
 
@@ -92,4 +93,18 @@ func FlyerURL(url string) string {
 		return url
 	}
 	return ""
+}
+
+// UploadedFlyerPath is where uploaded flyers are served, followed by the image's SHA-256.
+const UploadedFlyerPath = "/api/flyers/"
+
+var uploadedFlyer = regexp.MustCompile("^" + UploadedFlyerPath + "[0-9a-f]{64}$")
+
+// AdminFlyerURL is FlyerURL for an admin, who can also use the address of an uploaded flyer.
+// Scrapers can't.
+func AdminFlyerURL(url string) string {
+	if trimmed := strings.TrimSpace(url); uploadedFlyer.MatchString(trimmed) {
+		return trimmed
+	}
+	return FlyerURL(url)
 }

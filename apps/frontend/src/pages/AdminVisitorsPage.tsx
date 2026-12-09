@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchVisitorStats } from '../services/api';
-import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import type { VisitorStats } from '../types/event';
 import Page from '../components/ui/Page';
 import InlineError from '../components/ui/InlineError';
@@ -18,21 +18,11 @@ function placeLabel(l: VisitorStats['locations'][number]): string {
 }
 
 export default function AdminVisitorsPage() {
-  const { isAuthenticated, isLoading: authLoading, checkSession } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
   const navigate = useNavigate();
   const [days, setDays] = useState(30);
   const [stats, setStats] = useState<VisitorStats | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     if (!isAuthenticated) return;

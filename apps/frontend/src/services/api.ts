@@ -483,6 +483,30 @@ export interface AdminAddEventData {
   doorsTime?: string;
   coverCost: string;
   tags: string[];
+  // an uploaded flyer's address or a link, optional
+  flyerUrl?: string;
+}
+
+// Stores a flyer and returns where it is served. image is base64.
+export async function uploadFlyer(image: string): Promise<{ url: string }> {
+  const response = await fetch(`${API_BASE}/admin/flyers`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    credentials: 'include',
+    body: JSON.stringify({ image }),
+  });
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new ApiError(response.status, 'Authentication required');
+    }
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.error || 'Failed to upload the flyer');
+  }
+
+  return response.json();
 }
 
 export async function adminAddEvent(data: AdminAddEventData): Promise<{ success: boolean; message: string }> {

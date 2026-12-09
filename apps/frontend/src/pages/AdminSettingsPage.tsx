@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { updateAdminSettings, type AdminNotifications } from '../services/api';
 import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import Page from '../components/ui/Page';
 import Field, { fieldClass, primaryButtonClass } from '../components/ui/Field';
 import InlineError from '../components/ui/InlineError';
@@ -22,8 +23,8 @@ const NOTIFICATIONS: { key: keyof AdminNotifications; label: string; hint: strin
 ];
 
 export default function AdminSettingsPage() {
-  const { isAuthenticated, isLoading: authLoading, email, name, notifications, checkSession, setName, setNotifications } =
-    useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
+  const { email, name, notifications, setName, setNotifications } = useAuthStore();
   const navigate = useNavigate();
   // what is typed, until the name saved on the server arrives or the admin edits it
   const [draft, setDraft] = useState<string | null>(null);
@@ -32,16 +33,6 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   if (authLoading || !isAuthenticated) {
     return (

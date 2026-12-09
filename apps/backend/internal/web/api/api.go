@@ -37,6 +37,7 @@ type APIHandler struct {
 	config         configStore
 	sponsors       sponsorStore
 	sponsorLimit   *rateLimiter
+	flyers         flyerStore
 }
 
 func NewAPIHandler(logger *logx.Logger, database *dbx.DatabaseClient, cookieSessions *controlcookie.CookieStore, ingestKey string, ingestTrigger IngestTrigger, site dto.SiteResponse, pages []pagesx.Page, email *emailx.EmailClient) *APIHandler {
@@ -56,6 +57,7 @@ func NewAPIHandler(logger *logx.Logger, database *dbx.DatabaseClient, cookieSess
 		config:         database,
 		sponsors:       database,
 		sponsorLimit:   newSponsorLimiter(),
+		flyers:         database,
 	}
 }
 
@@ -79,6 +81,7 @@ func (h *APIHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/sponsors/{id}/image", h.handleSponsorImage)
 	mux.HandleFunc("POST /api/sponsors/{id}/impression", h.handleSponsorImpression)
 	mux.HandleFunc("GET /api/sponsors/{id}/click", h.handleSponsorClick)
+	mux.HandleFunc("GET /api/flyers/{hash}", h.handleFlyerImage)
 
 	// Admin routes
 	mux.HandleFunc("POST /api/admin/login", h.handleAdminLogin)
@@ -90,6 +93,7 @@ func (h *APIHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/admin/ingest-run", h.handleAdminStartIngest)
 	mux.HandleFunc("POST /api/admin/vote", h.handleAdminVote)
 	mux.HandleFunc("POST /api/admin/add-event", h.handleAdminAddEvent)
+	mux.HandleFunc("POST /api/admin/flyers", h.handleAdminFlyerUpload)
 	mux.HandleFunc("PATCH /api/admin/event", h.handleAdminUpdateEvent)
 	mux.HandleFunc("GET /api/admin/ages", h.handleAdminGetAges)
 	mux.HandleFunc("PATCH /api/admin/settings", h.handleAdminSettings)

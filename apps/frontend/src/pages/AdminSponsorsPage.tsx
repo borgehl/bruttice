@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchAdminSponsors } from '../services/api';
-import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import type { AdminSponsor } from '../types/sponsor';
 import { toLoadError, type LoadError } from '../utils/loadError';
 import Page from '../components/ui/Page';
@@ -14,22 +14,12 @@ import AdminSubHeader from '../components/features/AdminSubHeader';
 
 // The sponsor cards: add them, set the days they run, and see how often they were seen and clicked.
 export default function AdminSponsorsPage() {
-  const { isAuthenticated, isLoading: authLoading, checkSession } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
   const navigate = useNavigate();
   const [sponsors, setSponsors] = useState<AdminSponsor[] | null>(null);
   const [loadError, setLoadError] = useState<LoadError | null>(null);
   // bumped to load again, after every change and by Try again
   const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
