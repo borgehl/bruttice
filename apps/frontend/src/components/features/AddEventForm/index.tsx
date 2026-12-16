@@ -11,6 +11,7 @@ import Button from '../../ui/Button';
 import { displayAge } from '../../../utils/age';
 import { displayTag } from '../../../utils/tag';
 import { hasDraft, nextEventForm, type AddEventFormData } from '../../../utils/eventForm';
+import { knownName } from '../../../utils/parsedFlyer';
 
 export type { AddEventFormData };
 
@@ -56,9 +57,16 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
     onDraftChange?.(draft);
   }, [draft, onDraftChange]);
 
+  const initialVenue = initialValues?.venue;
+  const initialRegion = initialValues?.region;
   const initialAge = initialValues?.age;
 
   useEffect(() => {
+    // A starting value the site doesn't have is left empty for the admin to choose, instead of
+    // being sent as it is or swapped for the first of the list.
+    const choose = (initial: string | undefined, current: string, names: string[]) =>
+      initial ? knownName(initial, names) : current || names[0] || '';
+
     async function loadOptions() {
       try {
         if (isAdmin) {
@@ -68,15 +76,15 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
           ]);
           setOptions(filterData);
           setVenues(venueData);
-          if (venueData.length > 0) {
-            setFormData((prev) => ({ ...prev, venue: prev.venue || venueData[0].name }));
-          }
-          if (filterData.regions.length > 0) {
-            setFormData((prev) => ({ ...prev, region: prev.region || filterData.regions[0].name }));
-          }
-          if (filterData.ages.length > 0) {
-            setFormData((prev) => ({ ...prev, age: initialAge ?? filterData.ages[0].name }));
-          }
+          const tagNames = filterData.tags.map((t) => t.name);
+          setFormData((prev) => ({
+            ...prev,
+            venue: choose(initialVenue, prev.venue, venueData.map((v) => v.name)),
+            region: choose(initialRegion, prev.region, filterData.regions.map((r) => r.name)),
+            // the form starts on 'all-ages', which gives way to the site's first age group
+            age: choose(initialAge, '', filterData.ages.map((a) => a.name)),
+            tags: prev.tags.map((tag) => knownName(tag, tagNames)).filter(Boolean),
+          }));
         } else {
           const venueData = await fetchSubmissionVenues();
           setVenues(venueData);
@@ -95,7 +103,7 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
     }
 
     loadOptions();
-  }, [isAdmin, onLoadError, initialAge]);
+  }, [isAdmin, onLoadError, initialVenue, initialRegion, initialAge]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -183,6 +191,7 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
             disabled={venuesLoading}
             className={fieldClass}
           >
+            {!venuesLoading && initialVenue && !formData.venue && <option value="">Choose a venue (read “{initialVenue}”)</option>}
             {venuesLoading ? (
               <option>Loading venues...</option>
             ) : (
@@ -207,6 +216,7 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
               onChange={(e) => setFormData({ ...formData, region: e.target.value })}
               className={fieldClass}
             >
+              {initialRegion && !formData.region && <option value="">Choose a region (read “{initialRegion}”)</option>}
               {options?.regions.map((region) => (
                 <option key={region.id} value={region.name}>
                   {region.name}
@@ -241,6 +251,7 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
               onChange={(e) => setFormData({ ...formData, age: e.target.value })}
               className={fieldClass}
             >
+              {initialAge && !formData.age && <option value="">Choose an age (read “{initialAge}”)</option>}
               {ages.map((age) => (
                 <option key={age} value={age}>
                   {displayAge(age)}

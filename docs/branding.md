@@ -52,7 +52,7 @@ services:
       - ./branding:/usr/share/nginx/branding:ro
 ```
 
-`make up-demo` does this with `demo/branding/`, which holds an example `site.webmanifest`.
+`demo/branding/` holds an example `site.webmanifest`. `make up-demo` runs the frontend's dev server, which does not apply a branding folder, so it mounts that one file into the server's `public/` instead.
 
 ## Kubernetes
 

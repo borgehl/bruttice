@@ -12,3 +12,6 @@ ingest-key: "change-me"
 
 # optional: scraper service endpoint that starts a run (admin dashboard button)
 # ingest-trigger-url: "http://scrapers:8081/run"
+
+# optional: service that reads events off flyers (admin "Add from flyer" page)
+# parser-url: "http://scrapers:8081"

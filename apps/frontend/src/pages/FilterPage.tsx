@@ -4,6 +4,7 @@ import { fetchFilterOptions, createFilter } from '../services/api';
 import type { FilterOptions } from '../types/event';
 import Page from '../components/ui/Page';
 import Chip from '../components/ui/Chip';
+import Button from '../components/ui/Button';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import LoadFailed from '../components/ui/LoadFailed';
 import { toLoadError, type LoadError } from '../utils/loadError';
@@ -125,15 +126,10 @@ export default function FilterPage() {
       footer={
         <div>
           {error && <p className="mb-2 text-sm text-danger">{error}</p>}
-          <button
-            type="button"
-            onClick={handleCreateFilter}
-            disabled={disabled}
-            className="font-label chamfer flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-control bg-accent text-sm font-semibold text-accent-ink enabled:hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-raised disabled:text-text-faint"
-          >
+          <Button variant="primary" size="lg" full onClick={handleCreateFilter} disabled={disabled} className="gap-3">
             {creating ? 'Creating filter...' : 'Create filter'}
             <span className="font-data text-xs font-normal opacity-80">{total} selected</span>
-          </button>
+          </Button>
         </div>
       }
     >
