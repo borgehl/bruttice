@@ -11,7 +11,7 @@ import InlineError from '../components/ui/InlineError';
 import Button from '../components/ui/Button';
 import { buttonClass } from '../components/ui/Button/buttonClass';
 import { fieldClass } from '../components/ui/Field';
-import { shrinkFlyer } from '../utils/flyer';
+import { imageForParser, shrinkFlyer } from '../utils/flyer';
 import { readImage } from '../utils/image';
 import { parsedFormValues } from '../utils/parsedFlyer';
 import type { ParsedFlyer, Parser } from '../types/parser';
@@ -92,7 +92,7 @@ export default function AdminFlyerPage() {
       setParsed(NOTHING_PARSED);
       setIndex(0);
       setFlyer({ image, preview: URL.createObjectURL(image) });
-      if (parserId) void parse(image);
+      if (parserId) void parse(imageForParser(file, image));
     } catch (err) {
       setError(err instanceof Error ? err.message : "That file can't be read as a picture.");
     } finally {

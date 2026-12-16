@@ -2,7 +2,26 @@
 
 A parser service reads the events off a flyer. With one configured, the admin page **Add from flyer** offers its parsers under **Read with**. Each event it reads fills the add event form, and an admin checks it and adds it, or skips it. The service saves nothing and never posts events itself.
 
-It can be written in any language, and can be the same service as your scrapers. For Go, [`packages/go-pkg/parser`](../packages/go-pkg/parser) has the types, and [`packages/go-pkg/examples/parser`](../packages/go-pkg/examples/parser/main.go) is a complete service to copy. It answers one event titled "Base Parser" for any picture, and `make up-demo` runs it.
+It can be written in any language, and can be the same service as your scrapers. For Go, [`packages/go-pkg/parser`](../packages/go-pkg/parser) has the types.
+
+Bruttice has no real parsers built in. A parser is code for your own venues' flyers, so it lives with the service you run, such as in your deployment's repository, and adding one needs no change to Bruttice.
+
+## The demo's Base Parser
+
+`make up-demo` runs an example service, so the flyer page can be tried without writing one. To see it, sign in at `/admin`, open **Add from flyer**, pick **Base Parser** under **Read with** and choose any image. It reads nothing from the picture: every image gives one event titled "Base Parser", with the rest of the form left for you to fill in. An event you submit is saved in the demo's database like any other.
+
+| File | What it does |
+|---|---|
+| [`packages/go-pkg/examples/parser/main.go`](../packages/go-pkg/examples/parser/main.go) | The service. `parse()` is where a real one reads the picture |
+| [`demo/parser.Dockerfile`](../demo/parser.Dockerfile) | Builds it |
+| [`demo/docker-compose.yaml`](../demo/docker-compose.yaml) | Runs it as `demo-parser` |
+| [`demo/config.yaml`](../demo/config.yaml) | Points `parser-url` at it |
+
+It is only for the demo: the published images don't run it.
+
+## Adding a parser
+
+To start a service of your own, copy `packages/go-pkg/examples/parser` into your project and replace `parse()`. The example offers a single parser. To offer several, such as one for each venue's flyer, list each in `GET /parsers` with its own `id`, and choose the code to run by the `id` in `POST /parsers/{id}`. Then run the service where the backend can reach it, and set `parser-url` as below.
 
 ## Setup
 
@@ -28,7 +47,7 @@ The kinds of flyer the service can read:
 
 ### `POST <parser-url>/parsers/{id}`
 
-The request holds the image as base64. It is the JPEG the admin's browser made from their file, at most 1600 pixels on its longest side and 700 KB.
+The request holds the image as base64, at most 700 KB. A JPEG or PNG within that size is sent as the admin chose it, since re-compressing it loses detail that reading depends on. Anything else is first redrawn by the browser as a JPEG of at most 1600 pixels on its longest side. A file sent as chosen keeps its metadata, so a photo may need turning by its EXIF orientation.
 
 ```json
 { "image": "/9j/4AAQ..." }
