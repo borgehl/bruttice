@@ -75,3 +75,7 @@ venues:
 # Optional. URL of the scraper service endpoint that starts a run, used by the admin
 # dashboard's "run ingestion" button. Leave unset if you have no scraper service.
 # ingest-trigger-url: "http://scrapers:8081/run"
+
+# Optional. Address of the service that reads events off flyers, used by the admin page "Add from
+# flyer", see docs/writing-parsers.md. Leave unset if you have no parser service.
+# parser-url: "http://scrapers:8081"

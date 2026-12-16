@@ -4,6 +4,7 @@ import (
 	"github.com/borgehl/bruttice/apps/backend/internal/daemons/notifications"
 	"github.com/borgehl/bruttice/apps/backend/internal/web"
 	"github.com/borgehl/bruttice/apps/backend/internal/web/api"
+	"github.com/borgehl/bruttice/apps/backend/internal/web/flyerparser"
 	"github.com/borgehl/bruttice/apps/backend/internal/web/ingesttrigger"
 	"github.com/borgehl/bruttice/apps/backend/internal/web/mapper"
 	"github.com/borgehl/bruttice/packages/go-pkg/models"
@@ -94,6 +95,12 @@ func main() {
 		ingestTrigger = ingesttrigger.NewHTTPTrigger(cfg.IngestTriggerURL, cfg.IngestKey)
 	}
 
+	// likewise a nil interface without a parser service
+	var flyerParser api.FlyerParser
+	if cfg.ParserURL != "" {
+		flyerParser = flyerparser.NewClient(cfg.ParserURL, cfg.IngestKey)
+	}
+
 	pages, problems := pagesx.Load(cfg.PagesDir)
 	for _, problem := range problems {
 		server.Logger.Errorf("page skipped: %s", problem)
@@ -120,7 +127,7 @@ func main() {
 	site := mapper.SiteResponse(cfg.Site)
 	site.ContactForm = emailClient.Enabled()
 
-	server.Web = web.NewController(server.Logger, server.Database, server.Mux, cfg.IngestKey, ingestTrigger, cfg.CookieSalt, site, pages, emailClient)
+	server.Web = web.NewController(server.Logger, server.Database, server.Mux, cfg.IngestKey, ingestTrigger, flyerParser, cfg.CookieSalt, site, pages, emailClient)
 
 	go notifications.GoRunSendApprovalNotifications(emailClient)
 

@@ -38,9 +38,10 @@ type APIHandler struct {
 	sponsors       sponsorStore
 	sponsorLimit   *rateLimiter
 	flyers         flyerStore
+	flyerParser    FlyerParser
 }
 
-func NewAPIHandler(logger *logx.Logger, database *dbx.DatabaseClient, cookieSessions *controlcookie.CookieStore, ingestKey string, ingestTrigger IngestTrigger, site dto.SiteResponse, pages []pagesx.Page, email *emailx.EmailClient) *APIHandler {
+func NewAPIHandler(logger *logx.Logger, database *dbx.DatabaseClient, cookieSessions *controlcookie.CookieStore, ingestKey string, ingestTrigger IngestTrigger, flyerParser FlyerParser, site dto.SiteResponse, pages []pagesx.Page, email *emailx.EmailClient) *APIHandler {
 	return &APIHandler{
 		logger:         logger,
 		database:       database,
@@ -49,6 +50,7 @@ func NewAPIHandler(logger *logx.Logger, database *dbx.DatabaseClient, cookieSess
 		geoClient:      geoipx.NewGeoIpClient(logger),
 		ingestKey:      ingestKey,
 		ingestTrigger:  ingestTrigger,
+		flyerParser:    flyerParser,
 		site:           site,
 		pages:          pages,
 		contactLimit:   newContactLimiter(),
@@ -94,6 +96,8 @@ func (h *APIHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/admin/vote", h.handleAdminVote)
 	mux.HandleFunc("POST /api/admin/add-event", h.handleAdminAddEvent)
 	mux.HandleFunc("POST /api/admin/flyers", h.handleAdminFlyerUpload)
+	mux.HandleFunc("GET /api/admin/parsers", h.handleAdminParsers)
+	mux.HandleFunc("POST /api/admin/parsers/{id}", h.handleAdminParseFlyer)
 	mux.HandleFunc("PATCH /api/admin/event", h.handleAdminUpdateEvent)
 	mux.HandleFunc("GET /api/admin/ages", h.handleAdminGetAges)
 	mux.HandleFunc("PATCH /api/admin/settings", h.handleAdminSettings)

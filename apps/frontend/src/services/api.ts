@@ -2,6 +2,7 @@ import { ApiError } from '../utils/loadError';
 import type { SiteConfig } from '../store/site';
 import type { AdminConfig, ConfigChange } from '../types/config';
 import type { AdminSponsor, Sponsor, SponsorForm } from '../types/sponsor';
+import type { ParsedFlyer, Parser } from '../types/parser';
 import type { Age, Event, FilterOptions, Venue, AdminDashboard, IngestRunsPage, InboxThread, PageSummary, SitePage, VisitorStats } from '../types/event';
 
 const API_BASE = '/api';
@@ -504,6 +505,44 @@ export async function uploadFlyer(image: string): Promise<{ url: string }> {
     }
     const error = await response.json().catch(() => ({}));
     throw new Error(error.error || 'Failed to upload the flyer');
+  }
+
+  return response.json();
+}
+
+// The kinds of flyer that can be read, none if the site has no parser service.
+export async function fetchParsers(): Promise<Parser[]> {
+  const response = await fetch(`${API_BASE}/admin/parsers`, { credentials: 'include' });
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new ApiError(response.status, 'Authentication required');
+    }
+    throw new ApiError(response.status, 'Failed to fetch the parsers');
+  }
+
+  const data = (await response.json()) as { parsers: Parser[] };
+  return data.parsers;
+}
+
+// Reads the events off a flyer, without saving anything. image is base64.
+export async function parseFlyer(parserId: string, image: string): Promise<ParsedFlyer> {
+  const response = await fetch(`${API_BASE}/admin/parsers/${encodeURIComponent(parserId)}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    credentials: 'include',
+    body: JSON.stringify({ image }),
+  });
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new ApiError(response.status, 'Authentication required');
+    }
+    // the server's reason is meant for the admin: why the flyer could not be read
+    const error = await response.json().catch(() => null);
+    throw new ApiError(response.status, error?.error || 'The flyer could not be read');
   }
 
   return response.json();

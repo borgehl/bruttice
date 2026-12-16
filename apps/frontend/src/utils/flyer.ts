@@ -9,6 +9,14 @@ const ATTEMPTS = [
   [900, 0.7],
 ] as const;
 
+// The picture a parser reads. The file as chosen reads better than the redrawn one, which loses
+// detail even at the same size, so it is sent when it is a JPEG or PNG that fits. It is only read,
+// the flyer that is stored is always the redrawn one.
+export function imageForParser(original: Blob, shrunk: Blob): Blob {
+  const fits = original.size <= MAX_FLYER_BYTES && ['image/jpeg', 'image/png'].includes(original.type);
+  return fits ? original : shrunk;
+}
+
 // The size of a picture scaled down, never up, so its longest side is at most maxSide.
 export function fitWithin(width: number, height: number, maxSide: number): { width: number; height: number } {
   const scale = Math.min(1, maxSide / Math.max(width, height));

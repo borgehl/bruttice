@@ -59,6 +59,7 @@ type ConfigRaw struct {
 	CookieSalt       string              `yaml:"cookie-salt"`
 	IngestKey        string              `yaml:"ingest-key"`
 	IngestTriggerURL string              `yaml:"ingest-trigger-url"`
+	ParserURL        string              `yaml:"parser-url"`
 	PagesDir         string              `yaml:"pages-dir"`
 	Site             ConfigRawSite       `yaml:"site"`
 	Tags             []string            `yaml:"tags"`
@@ -86,7 +87,9 @@ type Config struct {
 	IngestKey     string
 	// IngestTriggerURL is the scraper service endpoint that starts a run, empty if there is none
 	IngestTriggerURL string
-	Site             ConfigRawSite
+	// ParserURL is the address of the service that reads flyers, empty if there is none
+	ParserURL string
+	Site      ConfigRawSite
 	// PagesDir holds the deployment's own pages, see package pagesx
 	PagesDir    string
 	InitialData InitialData
@@ -117,6 +120,7 @@ func ParseConfig(configFilename *string) Config {
 		CookieSalt:       raw.CookieSalt,
 		IngestKey:        raw.IngestKey,
 		IngestTriggerURL: raw.IngestTriggerURL,
+		ParserURL:        raw.ParserURL,
 		Site:             raw.Site,
 		PagesDir:         pagesDir,
 		InitialData: InitialData{
