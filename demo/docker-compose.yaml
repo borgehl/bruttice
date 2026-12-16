@@ -11,12 +11,21 @@ services:
     env_file: !override
       - demo/env
 
+  # Vite's dev server (the Dockerfile's runtime stage, which demo/env's ENV=dev selects) with src/
+  # mounted from the host, so an edit hot-reloads the page through nginx. A change to package.json,
+  # index.html, public/ or the Vite config needs a rebuild (`make up-demo`). The image is the built
+  # site everywhere else, including `make up`.
   bruttice-frontend:
+    build:
+      target: runtime
+    image: bruttice-frontend-dev
     env_file: !override
       - demo/env
-    # an example of docs/branding.md: this web manifest is served as /site.webmanifest
     volumes:
-      - ./demo/branding:/usr/share/nginx/branding:ro
+      - ./apps/frontend/src:/app/src
+      # an example web manifest, served as /site.webmanifest. The dev server serves public/; the
+      # branding directory of docs/branding.md is only applied by the built site.
+      - ./demo/branding/site.webmanifest:/app/public/site.webmanifest:ro
 
   bruttice-db:
     env_file: !override

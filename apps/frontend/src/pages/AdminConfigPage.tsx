@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchAdminConfig } from '../services/api';
-import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import type { AdminConfig } from '../types/config';
 import { toLoadError, type LoadError } from '../utils/loadError';
 import Page from '../components/ui/Page';
@@ -21,23 +21,13 @@ type Section = 'regions' | 'tags' | 'ages' | 'venues';
 // The lists the site is made of: regions, tags, age groups and venues. They are saved from the
 // config file on the first start, and managed here after that.
 export default function AdminConfigPage() {
-  const { isAuthenticated, isLoading: authLoading, checkSession } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
   const navigate = useNavigate();
   const [section, setSection] = useState<Section>('regions');
   const [config, setConfig] = useState<AdminConfig | null>(null);
   const [loadError, setLoadError] = useState<LoadError | null>(null);
   // bumped to load again, after every change and by Try again
   const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     if (!isAuthenticated) return;

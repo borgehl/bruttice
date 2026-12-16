@@ -4,9 +4,9 @@ import { changeAdminSponsor } from '../../../services/api';
 import { count } from '../../../utils/config';
 import { imageProblem, readImage } from '../../../utils/sponsor';
 import Field, { fieldClass } from '../../ui/Field';
+import Button from '../../ui/Button';
 import EmptyState from '../../ui/EmptyState';
 import { ChangeStatus, List, Meta, Row } from '../AdminConfig/shared';
-import { dangerButtonClass, smallButtonClass, solidButtonClass } from '../AdminConfig/styles';
 import { useChanger, type Changer } from '../AdminConfig/useChanger';
 
 const EMPTY: SponsorForm = { name: '', text: '', link: '', startsOn: '', endsOn: '', enabled: true };
@@ -86,9 +86,9 @@ function SponsorFormFields({ initial, currentImageUrl, submitLabel, idPrefix, ch
       {currentImageUrl && image === undefined && !removeImage && (
         <div className="flex items-center gap-3">
           <img src={currentImageUrl} alt="" width={64} height={88} className="h-[88px] w-16 rounded-control border border-border object-cover" />
-          <button type="button" onClick={() => setRemoveImage(true)} className={smallButtonClass}>
+          <Button size="sm" onClick={() => setRemoveImage(true)}>
             Remove picture
-          </button>
+          </Button>
         </div>
       )}
       {removeImage && <p className="text-sm text-text-muted">The picture is removed when you save.</p>}
@@ -97,13 +97,13 @@ function SponsorFormFields({ initial, currentImageUrl, submitLabel, idPrefix, ch
         Show this card (inside its days)
       </label>
       <div className="flex gap-2">
-        <button type="submit" disabled={changer.busy || !valid} className={solidButtonClass}>
+        <Button type="submit" variant="primary" size="sm" disabled={changer.busy || !valid}>
           {submitLabel}
-        </button>
+        </Button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className={smallButtonClass}>
+          <Button size="sm" onClick={onCancel}>
             Cancel
-          </button>
+          </Button>
         )}
       </div>
     </form>
@@ -150,9 +150,9 @@ export default function AdminSponsors({ sponsors, reload }: AdminSponsorsProps) 
           />
         </div>
       ) : (
-        <button type="button" onClick={() => setAdding(true)} className={`${smallButtonClass} mb-4`}>
+        <Button size="sm" onClick={() => setAdding(true)} className="mb-4">
           New sponsor
-        </button>
+        </Button>
       )}
       <ChangeStatus changer={changer} />
 
@@ -175,12 +175,12 @@ export default function AdminSponsors({ sponsors, reload }: AdminSponsorsProps) 
                   </Meta>
                 </span>
                 <span className="flex gap-2">
-                  <button type="button" onClick={() => setEditingId(editingId === sponsor.id ? null : sponsor.id)} className={smallButtonClass}>
+                  <Button size="sm" onClick={() => setEditingId(editingId === sponsor.id ? null : sponsor.id)}>
                     Edit
-                  </button>
-                  <button type="button" onClick={() => setDeletingId(deletingId === sponsor.id ? null : sponsor.id)} className={dangerButtonClass}>
+                  </Button>
+                  <Button variant="danger" size="sm" onClick={() => setDeletingId(deletingId === sponsor.id ? null : sponsor.id)}>
                     Delete
-                  </button>
+                  </Button>
                 </span>
               </div>
               {editingId === sponsor.id && (
@@ -199,17 +199,17 @@ export default function AdminSponsors({ sponsors, reload }: AdminSponsorsProps) 
                   <p className="flex-1 text-sm text-text-muted">
                     Delete <span className="font-medium text-text">{sponsor.name}</span> and its counts?
                   </p>
-                  <button
-                    type="button"
+                  <Button
+                    variant="danger"
+                    size="sm"
                     disabled={changer.busy}
                     onClick={() => void changer.run(() => changeAdminSponsor('DELETE', sponsor.id)).then((ok) => ok && setDeletingId(null))}
-                    className={dangerButtonClass}
                   >
                     Delete sponsor
-                  </button>
-                  <button type="button" onClick={() => setDeletingId(null)} className={smallButtonClass}>
+                  </Button>
+                  <Button size="sm" onClick={() => setDeletingId(null)}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               )}
             </Row>

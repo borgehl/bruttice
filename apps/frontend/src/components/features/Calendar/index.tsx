@@ -21,7 +21,7 @@ import Spinner from '../../ui/Spinner';
 import EmptyState from '../../ui/EmptyState';
 import InlineError from '../../ui/InlineError';
 import LoadFailed from '../../ui/LoadFailed';
-import { ghostButtonClass, primaryButtonClass } from '../../ui/Field';
+import { buttonClass } from '../../ui/Button/buttonClass';
 
 // Loads more when a sentinel is within this distance of the visible area.
 const LOAD_MARGIN = '200px 0px';
@@ -267,7 +267,7 @@ function CalendarScroll({ filterKey, regions, startDate, filtered, clearTo }: Ca
           <EmptyState
             title="No events match your filters"
             action={
-              <Link to={clearTo} className={primaryButtonClass}>
+              <Link to={clearTo} className={buttonClass({ variant: 'primary', size: 'lg', full: true })}>
                 Clear filters
               </Link>
             }
@@ -278,7 +278,7 @@ function CalendarScroll({ filterKey, regions, startDate, filtered, clearTo }: Ca
           <EmptyState
             title="No upcoming events"
             action={
-              <Link to="/add-event" className={ghostButtonClass}>
+              <Link to="/add-event" className={buttonClass({ variant: 'outline', size: 'lg', full: true })}>
                 Add event
               </Link>
             }

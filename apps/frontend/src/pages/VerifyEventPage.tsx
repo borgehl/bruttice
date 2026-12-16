@@ -4,7 +4,7 @@ import { verifyEvent } from '../services/api';
 import Page from '../components/ui/Page';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import StatusScreen from '../components/ui/StatusScreen';
-import { primaryButtonClass } from '../components/ui/Field';
+import { buttonClass } from '../components/ui/Button/buttonClass';
 
 export default function VerifyEventPage() {
   const [searchParams] = useSearchParams();
@@ -36,7 +36,7 @@ export default function VerifyEventPage() {
   }, [verifyKey]);
 
   const toCalendar = (
-    <Link to="/" className={`${primaryButtonClass} hover:text-accent-ink`}>
+    <Link to="/" className={buttonClass({ variant: 'primary', size: 'lg', full: true })}>
       Go to calendar
     </Link>
   );

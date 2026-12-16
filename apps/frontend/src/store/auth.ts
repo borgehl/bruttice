@@ -15,6 +15,8 @@ interface AuthState {
   // the emails the admin chose, none until the session says
   notifications: AdminNotifications | null;
   isLoading: boolean;
+  // whether the server has said yet if there is a session, isAuthenticated means nothing before
+  sessionChecked: boolean;
   error: string | null;
   login: (credentials: LoginCredentials) => Promise<boolean>;
   logout: () => Promise<void>;
@@ -30,6 +32,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   name: null,
   notifications: null,
   isLoading: false,
+  sessionChecked: false,
   error: null,
 
   login: async (credentials: LoginCredentials) => {
@@ -43,6 +46,7 @@ export const useAuthStore = create<AuthState>((set) => ({
           name: response.name || null,
           notifications: response.notifications ?? null,
           isLoading: false,
+          sessionChecked: true,
         });
         return true;
       }
@@ -72,9 +76,10 @@ export const useAuthStore = create<AuthState>((set) => ({
         name: response.name || null,
         notifications: response.notifications ?? null,
         isLoading: false,
+        sessionChecked: true,
       });
     } catch {
-      set({ isAuthenticated: false, email: null, name: null, notifications: null, isLoading: false });
+      set({ isAuthenticated: false, email: null, name: null, notifications: null, isLoading: false, sessionChecked: true });
     }
   },
 

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchVisitorStats } from '../services/api';
-import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import type { VisitorStats } from '../types/event';
 import Page from '../components/ui/Page';
+import Button from '../components/ui/Button';
 import InlineError from '../components/ui/InlineError';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import AdminSubHeader from '../components/features/AdminSubHeader';
@@ -18,21 +19,11 @@ function placeLabel(l: VisitorStats['locations'][number]): string {
 }
 
 export default function AdminVisitorsPage() {
-  const { isAuthenticated, isLoading: authLoading, checkSession } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
   const navigate = useNavigate();
   const [days, setDays] = useState(30);
   const [stats, setStats] = useState<VisitorStats | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -78,17 +69,9 @@ export default function AdminVisitorsPage() {
     <Page title="Visitors" subtitle="Only visitors who accepted cookies are counted." subheader={<AdminSubHeader current="/admin/visitors" />}>
       <div role="group" aria-label="Time range" className="mb-4 flex gap-2">
         {RANGES.map((range) => (
-          <button
-            key={range}
-            type="button"
-            aria-pressed={range === days}
-            onClick={() => setDays(range)}
-            className={`font-label h-9 cursor-pointer rounded-control border px-3 text-sm font-semibold ${
-              range === days ? 'border-accent text-text' : 'border-border text-text-muted hover:text-text'
-            }`}
-          >
+          <Button key={range} size="sm" selected={range === days} aria-pressed={range === days} onClick={() => setDays(range)}>
             {range}d
-          </button>
+          </Button>
         ))}
       </div>
 

@@ -30,6 +30,7 @@ export default function AdminSubHeader({ current, onView, unreadMessages }: Admi
           { value: 'inbox', label: 'Inbox', badge: unreadMessages },
           { value: 'ingestion', label: 'Ingestion' },
           { value: '/admin/add-event', label: 'Add event' },
+          { value: '/admin/add-from-flyer', label: 'Add from flyer' },
           { value: '/admin/config', label: 'Site lists' },
           { value: '/admin/sponsors', label: 'Sponsors' },
           { value: '/admin/visitors', label: 'Visitors' },

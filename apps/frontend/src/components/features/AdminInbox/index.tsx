@@ -15,7 +15,8 @@ import EmptyState from '../../ui/EmptyState';
 import InlineError from '../../ui/InlineError';
 import LoadFailed from '../../ui/LoadFailed';
 import Spinner from '../../ui/Spinner';
-import Field, { fieldClass, primaryButtonClass } from '../../ui/Field';
+import Field, { fieldClass } from '../../ui/Field';
+import Button from '../../ui/Button';
 
 interface AdminInboxProps {
   // called when a conversation was read, archived, deleted or answered, so the unread count can follow
@@ -181,27 +182,16 @@ export default function AdminInbox({ onChange }: AdminInboxProps) {
         Show archived
       </label>
       {showArchived && threads?.some((thread) => thread.archived) && (
-        <button
-          type="button"
+        <Button
+          variant={confirmDelete === 'archived' ? 'danger' : 'secondary'}
           disabled={deleting}
           onClick={() => void remove('archived')}
           onBlur={() => setConfirmDelete((c) => (c === 'archived' ? null : c))}
-          className={`font-label h-11 cursor-pointer rounded-control border px-4 text-sm font-semibold ${
-            confirmDelete === 'archived' ? 'border-danger text-danger' : 'border-border text-text-muted hover:text-text'
-          }`}
         >
           {confirmDelete === 'archived' ? 'Really delete all archived?' : 'Delete all archived'}
-        </button>
+        </Button>
       )}
-      {!composing && (
-        <button
-          type="button"
-          onClick={() => setComposing(true)}
-          className="font-label h-11 cursor-pointer rounded-control border border-border px-4 text-sm font-semibold text-text-muted hover:text-text"
-        >
-          New email
-        </button>
-      )}
+      {!composing && <Button onClick={() => setComposing(true)}>New email</Button>}
     </div>
   );
 
@@ -242,10 +232,11 @@ export default function AdminInbox({ onChange }: AdminInboxProps) {
       </Field>
       {composeError && <InlineError message={composeError} />}
       <div className="flex gap-2">
-        <button
+        <Button
           type="submit"
+          variant="primary"
           disabled={composeSending || !compose.to.trim() || !compose.subject.trim() || !compose.body.trim()}
-          className={`${primaryButtonClass} h-11 flex-1`}
+          className="flex-1"
         >
           {composeSending ? (
             <span className="inline-flex items-center gap-2">
@@ -254,17 +245,15 @@ export default function AdminInbox({ onChange }: AdminInboxProps) {
           ) : (
             'Send email'
           )}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
           onClick={() => {
             setComposing(false);
             setComposeError(null);
           }}
-          className="font-label h-11 cursor-pointer rounded-control border border-border px-4 text-sm font-semibold text-text-muted hover:text-text"
         >
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -355,10 +344,11 @@ export default function AdminInbox({ onChange }: AdminInboxProps) {
                         className={`${fieldClass} h-auto resize-y py-3`}
                       />
                       <div className="flex gap-2">
-                        <button
+                        <Button
                           type="submit"
+                          variant="primary"
                           disabled={sendingId === thread.threadId || draft.trim() === ''}
-                          className={`${primaryButtonClass} h-11 flex-1`}
+                          className="flex-1"
                         >
                           {sendingId === thread.threadId ? (
                             <span className="inline-flex items-center gap-2">
@@ -367,25 +357,16 @@ export default function AdminInbox({ onChange }: AdminInboxProps) {
                           ) : (
                             'Send reply'
                           )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void archive(thread)}
-                          className="font-label h-11 cursor-pointer rounded-control border border-border px-4 text-sm font-semibold text-text-muted hover:text-text"
-                        >
-                          {thread.archived ? 'Unarchive' : 'Archive'}
-                        </button>
-                        <button
-                          type="button"
+                        </Button>
+                        <Button onClick={() => void archive(thread)}>{thread.archived ? 'Unarchive' : 'Archive'}</Button>
+                        <Button
+                          variant={confirmDelete === thread.threadId ? 'danger' : 'secondary'}
                           disabled={deleting}
                           onClick={() => void remove(thread.threadId)}
                           onBlur={() => setConfirmDelete((c) => (c === thread.threadId ? null : c))}
-                          className={`font-label h-11 cursor-pointer rounded-control border px-4 text-sm font-semibold ${
-                            confirmDelete === thread.threadId ? 'border-danger text-danger' : 'border-border text-text-muted hover:text-text'
-                          }`}
                         >
                           {confirmDelete === thread.threadId ? 'Really delete?' : 'Delete'}
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   </div>

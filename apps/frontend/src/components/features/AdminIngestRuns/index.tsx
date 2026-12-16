@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Button from '../../ui/Button';
 import Skeleton from '../../ui/Skeleton';
 import Spinner from '../../ui/Spinner';
 import EmptyState from '../../ui/EmptyState';
@@ -217,14 +218,9 @@ export default function AdminIngestRuns() {
   return (
     <div>
       <div className="mb-4 flex flex-col gap-2">
-        <button
-          type="button"
-          onClick={() => void handleStart()}
-          disabled={starting || polling}
-          className="font-label chamfer h-11 w-full cursor-pointer rounded-control bg-accent text-sm font-semibold text-accent-ink enabled:hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <Button variant="primary" full onClick={() => void handleStart()} disabled={starting || polling}>
           {polling ? 'Ingestion running...' : 'Ingest now'}
-        </button>
+        </Button>
         {startError && <span className="text-sm text-danger">{startError}</span>}
       </div>
     <div className="space-y-3">

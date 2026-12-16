@@ -2,7 +2,8 @@ import { useState, type FormEvent, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/auth';
 import Page from '../components/ui/Page';
-import { fieldClass, primaryButtonClass } from '../components/ui/Field';
+import { fieldClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -64,9 +65,9 @@ export default function AdminLoginPage() {
           />
         </div>
 
-        <button type="submit" disabled={isLoading} className={primaryButtonClass}>
+        <Button type="submit" variant="primary" size="lg" full disabled={isLoading}>
           {isLoading ? 'Logging in...' : 'Login'}
-        </button>
+        </Button>
       </form>
 
       <p className="mt-8 text-center text-sm text-text-muted">

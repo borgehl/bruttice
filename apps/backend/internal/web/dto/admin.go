@@ -82,6 +82,18 @@ type AdminAddEventRequest struct {
 	DoorsTime string   `json:"doorsTime"`
 	CoverCost string   `json:"coverCost"`
 	Tags      []string `json:"tags"`
+	// FlyerURL is the event's flyer, optional: an uploaded one or an http(s) link.
+	FlyerURL string `json:"flyerUrl,omitempty"`
+}
+
+// FlyerUploadRequest is an image an admin uploads, as base64.
+type FlyerUploadRequest struct {
+	Image string `json:"image"`
+}
+
+// FlyerUploadResponse is where the uploaded flyer is served.
+type FlyerUploadResponse struct {
+	URL string `json:"url"`
 }
 
 type AdminAddEventResponse struct {

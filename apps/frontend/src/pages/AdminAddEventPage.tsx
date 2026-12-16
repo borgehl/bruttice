@@ -1,28 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import { adminAddEvent } from '../services/api';
 import AdminSubHeader from '../components/features/AdminSubHeader';
 import AddEventForm, { type AddEventFormData } from '../components/features/AddEventForm';
 import Page from '../components/ui/Page';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import StatusScreen from '../components/ui/StatusScreen';
-import { ghostButtonClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
 
 export default function AdminAddEventPage() {
-  const { isAuthenticated, isLoading: authLoading, checkSession } = useAuthStore();
+  const { isLoading: authLoading } = useAdminSession();
   const navigate = useNavigate();
   const [success, setSuccess] = useState(false);
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   const handleSubmit = async (data: AddEventFormData) => {
     try {
@@ -63,9 +53,9 @@ export default function AdminAddEventPage() {
           kind="success"
           title="Event added"
           action={
-            <button type="button" onClick={() => setSuccess(false)} className={ghostButtonClass}>
+            <Button variant="outline" size="lg" full onClick={() => setSuccess(false)}>
               Add another event
-            </button>
+            </Button>
           }
         >
           The event has been added successfully.

@@ -3,9 +3,9 @@ import type { ConfigRegion } from '../../../types/config';
 import { changeAdminConfig } from '../../../services/api';
 import { count, regionUse } from '../../../utils/config';
 import { fieldClass } from '../../ui/Field';
+import Button from '../../ui/Button';
 import EmptyState from '../../ui/EmptyState';
 import { AddForm, ChangeStatus, List, Meta, RenameForm, Row } from './shared';
-import { dangerButtonClass, smallButtonClass } from './styles';
 import { useChanger } from './useChanger';
 
 interface RetireFormProps {
@@ -90,12 +90,12 @@ function RetireForm({ region, others, changer, onDone }: RetireFormProps) {
       </fieldset>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => void retire()} disabled={changer.busy || !canRetire} className={dangerButtonClass}>
+        <Button variant="danger" size="sm" onClick={() => void retire()} disabled={changer.busy || !canRetire}>
           {choice === 'move' ? `Retire and move to ${target?.name ?? '…'}` : 'Retire and delete events'}
-        </button>
-        <button type="button" onClick={onDone} className={smallButtonClass}>
+        </Button>
+        <Button size="sm" onClick={onDone}>
           Cancel
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -143,18 +143,18 @@ export default function RegionsPanel({ regions, reload }: RegionsPanelProps) {
                       <Meta>{regionUse(region.events, region.venues)}</Meta>
                     </span>
                     <span className="flex gap-2">
-                      <button type="button" onClick={() => setEditing({ id: region.id, what: 'rename' })} className={smallButtonClass}>
+                      <Button size="sm" onClick={() => setEditing({ id: region.id, what: 'rename' })}>
                         Rename
-                      </button>
-                      <button
-                        type="button"
+                      </Button>
+                      <Button
+                        variant="danger"
+                        size="sm"
                         onClick={() => setEditing({ id: region.id, what: 'retire' })}
                         disabled={active.length < 2}
                         title={active.length < 2 ? 'At least one region has to stay' : undefined}
-                        className={dangerButtonClass}
                       >
                         Retire
-                      </button>
+                      </Button>
                     </span>
                   </div>
                 )}
@@ -178,14 +178,13 @@ export default function RegionsPanel({ regions, reload }: RegionsPanelProps) {
                     <span className="text-sm text-text-muted">{region.name}</span>{' '}
                     <Meta>{region.mergedInto ? `now ${region.mergedInto}` : 'events deleted'}</Meta>
                   </span>
-                  <button
-                    type="button"
+                  <Button
+                    size="sm"
                     disabled={changer.busy}
                     onClick={() => void changer.run(() => changeAdminConfig('POST', 'regions', { name: region.name }))}
-                    className={smallButtonClass}
                   >
                     Restore
-                  </button>
+                  </Button>
                 </div>
               </Row>
             ))}

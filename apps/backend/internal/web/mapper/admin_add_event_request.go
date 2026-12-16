@@ -18,6 +18,7 @@ func AdminAddEventRequest(req dto.AdminAddEventRequest, now time.Time) (models.E
 	if err != nil {
 		return event, err
 	}
+	event.FlyerURL = AdminFlyerURL(req.FlyerURL)
 	stamp := now.Unix()
 	event.VerifiedAt = &stamp
 	event.ApprovedAt = &stamp

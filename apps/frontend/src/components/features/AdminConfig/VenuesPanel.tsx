@@ -3,9 +3,9 @@ import type { ConfigRegion, ConfigVenue } from '../../../types/config';
 import { changeAdminConfig } from '../../../services/api';
 import { count } from '../../../utils/config';
 import Field, { fieldClass } from '../../ui/Field';
+import Button from '../../ui/Button';
 import EmptyState from '../../ui/EmptyState';
 import { ChangeStatus, List, Meta, Row } from './shared';
-import { dangerButtonClass, smallButtonClass, solidButtonClass } from './styles';
 import { useChanger, type Changer } from './useChanger';
 
 interface VenueFormProps {
@@ -46,13 +46,13 @@ function VenueForm({ initial, regions, submitLabel, idPrefix, changer, onSave, o
         </select>
       </Field>
       <div className="flex gap-2">
-        <button type="submit" disabled={changer.busy || !valid} className={solidButtonClass}>
+        <Button type="submit" variant="primary" size="sm" disabled={changer.busy || !valid}>
           {submitLabel}
-        </button>
+        </Button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className={smallButtonClass}>
+          <Button size="sm" onClick={onCancel}>
             Cancel
-          </button>
+          </Button>
         )}
       </div>
     </form>
@@ -91,9 +91,9 @@ export default function VenuesPanel({ venues, regions, reload }: VenuesPanelProp
           />
         </div>
       ) : (
-        <button type="button" onClick={() => setAdding(true)} className={`${smallButtonClass} mb-4`}>
+        <Button size="sm" onClick={() => setAdding(true)} className="mb-4">
           New venue
-        </button>
+        </Button>
       )}
       <ChangeStatus changer={changer} />
 
@@ -113,18 +113,18 @@ export default function VenuesPanel({ venues, regions, reload }: VenuesPanelProp
                 </span>
                 {!venue.scraped && (
                   <span className="flex gap-2">
-                    <button type="button" onClick={() => setEditingId(editingId === venue.id ? null : venue.id)} className={smallButtonClass}>
+                    <Button size="sm" onClick={() => setEditingId(editingId === venue.id ? null : venue.id)}>
                       Edit
-                    </button>
-                    <button
-                      type="button"
+                    </Button>
+                    <Button
+                      variant="danger"
+                      size="sm"
                       disabled={venue.events > 0}
                       title={venue.events > 0 ? 'A venue with events can’t be deleted' : undefined}
                       onClick={() => setDeletingId(deletingId === venue.id ? null : venue.id)}
-                      className={dangerButtonClass}
                     >
                       Delete
-                    </button>
+                    </Button>
                   </span>
                 )}
               </div>
@@ -144,17 +144,17 @@ export default function VenuesPanel({ venues, regions, reload }: VenuesPanelProp
                   <p className="flex-1 text-sm text-text-muted">
                     Delete <span className="font-medium text-text">{venue.name}</span>?
                   </p>
-                  <button
-                    type="button"
+                  <Button
+                    variant="danger"
+                    size="sm"
                     disabled={changer.busy}
                     onClick={() => void changer.run(() => changeAdminConfig('DELETE', `venues/${venue.id}`)).then((ok) => ok && setDeletingId(null))}
-                    className={dangerButtonClass}
                   >
                     Delete venue
-                  </button>
-                  <button type="button" onClick={() => setDeletingId(null)} className={smallButtonClass}>
+                  </Button>
+                  <Button size="sm" onClick={() => setDeletingId(null)}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               )}
             </Row>

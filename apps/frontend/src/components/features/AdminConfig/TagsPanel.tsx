@@ -2,9 +2,9 @@ import { useState } from 'react';
 import type { ConfigTag } from '../../../types/config';
 import { changeAdminConfig } from '../../../services/api';
 import { count } from '../../../utils/config';
+import Button from '../../ui/Button';
 import EmptyState from '../../ui/EmptyState';
 import { AddForm, ChangeStatus, List, Meta, RenameForm, Row } from './shared';
-import { dangerButtonClass, smallButtonClass } from './styles';
 import { useChanger } from './useChanger';
 
 interface TagsPanelProps {
@@ -46,12 +46,12 @@ export default function TagsPanel({ tags, reload }: TagsPanelProps) {
                     <span className="text-sm font-medium text-text">{tag.name}</span> <Meta>{count(tag.events, 'event')}</Meta>
                   </span>
                   <span className="flex gap-2">
-                    <button type="button" onClick={() => setRenamingId(tag.id)} className={smallButtonClass}>
+                    <Button size="sm" onClick={() => setRenamingId(tag.id)}>
                       Rename
-                    </button>
-                    <button type="button" onClick={() => setDeletingId(deletingId === tag.id ? null : tag.id)} className={dangerButtonClass}>
+                    </Button>
+                    <Button variant="danger" size="sm" onClick={() => setDeletingId(deletingId === tag.id ? null : tag.id)}>
                       Delete
-                    </button>
+                    </Button>
                   </span>
                 </div>
               )}
@@ -60,17 +60,17 @@ export default function TagsPanel({ tags, reload }: TagsPanelProps) {
                   <p className="flex-1 text-sm text-text-muted">
                     Remove <span className="font-medium text-text">{tag.name}</span> from {count(tag.events, 'event')} and delete it?
                   </p>
-                  <button
-                    type="button"
+                  <Button
+                    variant="danger"
+                    size="sm"
                     disabled={changer.busy}
                     onClick={() => void changer.run(() => changeAdminConfig('DELETE', `tags/${tag.id}`)).then((ok) => ok && setDeletingId(null))}
-                    className={dangerButtonClass}
                   >
                     Delete tag
-                  </button>
-                  <button type="button" onClick={() => setDeletingId(null)} className={smallButtonClass}>
+                  </Button>
+                  <Button size="sm" onClick={() => setDeletingId(null)}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               )}
             </Row>

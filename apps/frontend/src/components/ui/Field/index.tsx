@@ -22,11 +22,3 @@ export default function Field({ label, htmlFor, hint, children }: FieldProps) {
     </div>
   );
 }
-
-// The main button of a form or page.
-export const primaryButtonClass =
-  'font-label chamfer flex h-12 w-full cursor-pointer items-center justify-center rounded-control bg-accent text-sm font-semibold text-accent-ink enabled:hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50';
-
-// An outlined button, for the secondary choice.
-export const ghostButtonClass =
-  'font-label flex h-12 w-full cursor-pointer items-center justify-center rounded-control border border-accent text-sm font-semibold text-accent hover:text-accent-hover';

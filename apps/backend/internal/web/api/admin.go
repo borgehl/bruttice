@@ -196,6 +196,10 @@ func (h *APIHandler) handleAdminAddEvent(w http.ResponseWriter, r *http.Request)
 		h.writeError(w, http.StatusBadRequest, eventFormErrorMessage(err))
 		return
 	}
+	if event.FlyerURL == "" && strings.TrimSpace(req.FlyerURL) != "" {
+		h.writeError(w, http.StatusBadRequest, "Flyer must be an http or https link")
+		return
+	}
 
 	tx := h.database.DB.Begin()
 	if tx.Error != nil {
@@ -302,7 +306,7 @@ func (h *APIHandler) handleAdminUpdateEvent(w http.ResponseWriter, r *http.Reque
 		updated = true
 	}
 	if req.FlyerURL != nil {
-		flyer := mapper.FlyerURL(*req.FlyerURL)
+		flyer := mapper.AdminFlyerURL(*req.FlyerURL)
 		if flyer == "" && strings.TrimSpace(*req.FlyerURL) != "" {
 			h.writeError(w, http.StatusBadRequest, "Flyer must be an http or https link")
 			return

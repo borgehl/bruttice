@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import type { AdminEvent, Age, FilterOptions, Venue } from '../../../types/event';
 import { adminUpdateEvent, fetchAdminAges, fetchFilterOptions, fetchVenues, type AdminUpdateEventData } from '../../../services/api';
 import { createSaveQueue } from '../../../utils/saveQueue';
+import Button from '../../ui/Button';
 import EditableCurrencyField from '../../ui/EditableCurrencyField';
 import { getTagColor } from '../../ui/TagColor';
 import { displayTag } from '../../../utils/tag';
@@ -400,20 +401,12 @@ export function AdminEventCard({
       </div>
 
       <div className="flex gap-2.5">
-        <button
-          type="button"
-          onClick={() => onVote(event.guid, mode === 'approval' ? 'Approve' : 'Keep')}
-          className="font-label h-11 flex-1 cursor-pointer rounded-control bg-success text-sm font-semibold text-bg hover:opacity-90"
-        >
+        <Button variant="success" onClick={() => onVote(event.guid, mode === 'approval' ? 'Approve' : 'Keep')} className="flex-1">
           {mode === 'approval' ? 'Approve' : 'Keep'}
-        </button>
-        <button
-          type="button"
-          onClick={() => onVote(event.guid, mode === 'approval' ? 'Deny' : 'Remove')}
-          className="font-label h-11 flex-1 cursor-pointer rounded-control border border-danger text-sm font-semibold text-danger hover:bg-danger-muted"
-        >
+        </Button>
+        <Button variant="danger" onClick={() => onVote(event.guid, mode === 'approval' ? 'Deny' : 'Remove')} className="flex-1">
           {mode === 'approval' ? 'Deny' : 'Remove'}
-        </button>
+        </Button>
       </div>
     </div>
   );

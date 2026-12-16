@@ -98,6 +98,50 @@ func TestParseTagsFromStr(t *testing.T) {
 	}
 }
 
+func TestParseURL(t *testing.T) {
+	const link = "https://example.com/show?id=1&region=2"
+	const escaped = "https://example.com/show?id=1&amp;region=2"
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{"plain", flagURL + ":" + link, link},
+		{"in longer text", "Doors at 7\n" + flagURL + ":" + link + "\nmore text", link},
+		{"space before the URL", flagURL + ": " + link, link},
+		{"nbsp around the URL", flagURL + ":&nbsp;" + link + "&nbsp;more", link},
+		{"before a br", flagURL + ":" + link + "<br>more text", link},
+		{"before a closing tag", "<p>" + flagURL + ":" + link + "</p>", link},
+		{"linked", flagURL + `:<a href="` + escaped + `" target="_blank">tickets</a>`, link},
+		{"formatted", flagURL + ":<span><u>" + link + "</u></span>", link},
+		{"ends a sentence", flagURL + ":" + link + ".", link},
+		{"port", flagURL + ":http://example.com:8080/a", "http://example.com:8080/a"},
+		{"flag absent", "see " + link, ""},
+		{"empty flag, URL on the next line", flagURL + ":<br>" + link, ""},
+		{"not http", flagURL + ":javascript:alert(1)", ""},
+		{"no host", flagURL + ":https:///path", ""},
+		{"flyer flag", flagFlyer + ":" + link, ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := ParseURL(tt.input); got != tt.want {
+				t.Errorf("got %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestParseFlyer(t *testing.T) {
+	input := flagURL + ":https://example.com/tickets<br>" + flagFlyer + ":https://example.com/flyer.jpg<br>"
+	if got := ParseFlyer(input); got != "https://example.com/flyer.jpg" {
+		t.Errorf("flyer = %q", got)
+	}
+	if got := ParseURL(input); got != "https://example.com/tickets" {
+		t.Errorf("url = %q", got)
+	}
+}
+
 func TestFlagValuesMayHaveDashes(t *testing.T) {
 	tags := ParseTagsFromStr("Doors at 7\n" + flagTags + ":rock:live-music:all-ages-friendly\nmore text")
 	if len(tags) != 3 || tags[0] != "rock" || tags[1] != "live-music" || tags[2] != "all-ages-friendly" {

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Page from '../components/ui/Page';
+import Button from '../components/ui/Button';
 import AdminDashboardDaySection from '../components/features/AdminDashboardDaySection';
 import AdminIngestRuns from '../components/features/AdminIngestRuns';
 import AdminInbox from '../components/features/AdminInbox';
 import { useAuthStore } from '../store/auth';
+import { useAdminSession } from '../hooks/useAdminSession';
 import { fetchAdminDashboard, submitVote } from '../services/api';
 import Skeleton from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
@@ -16,7 +18,8 @@ import { isDashboardView, type DashboardView } from '../utils/adminView';
 import type { AdminDashboard } from '../types/event';
 
 export default function AdminDashboardPage() {
-  const { isAuthenticated, isLoading: authLoading, logout, checkSession } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAdminSession();
+  const { logout } = useAuthStore();
   const [dashboard, setDashboard] = useState<AdminDashboard | null>(null);
   const [loading, setLoading] = useState(true);
   // the dashboard could not be loaded at all, or a later action failed while it is on screen
@@ -31,16 +34,6 @@ export default function AdminDashboardPage() {
   const viewParam = searchParams.get('view');
   const tab: DashboardView = isDashboardView(viewParam) ? viewParam : 'events';
   const navigate = useNavigate();
-
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [authLoading, isAuthenticated, navigate]);
 
   useEffect(() => {
     async function loadDashboard() {
@@ -129,13 +122,9 @@ export default function AdminDashboardPage() {
     <Page
       title="Admin"
       action={
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="font-label h-9 cursor-pointer rounded-control border border-border px-3 text-sm font-semibold text-text-muted hover:text-text"
-        >
+        <Button size="sm" onClick={handleLogout}>
           Logout
-        </button>
+        </Button>
       }
       subheader={
         <AdminSubHeader

@@ -3,7 +3,7 @@ import { submitEvent } from '../services/api';
 import AddEventForm, { type AddEventFormData } from '../components/features/AddEventForm';
 import Page from '../components/ui/Page';
 import StatusScreen from '../components/ui/StatusScreen';
-import { ghostButtonClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
 
 export default function AddEventPage() {
   const [success, setSuccess] = useState(false);
@@ -33,9 +33,9 @@ export default function AddEventPage() {
           title="Event submitted"
           steps={['Check your email and verify', 'An admin reviews it', 'It appears on the calendar']}
           action={
-            <button type="button" onClick={() => setSuccess(false)} className={ghostButtonClass}>
+            <Button variant="outline" size="lg" full onClick={() => setSuccess(false)}>
               Submit another event
-            </button>
+            </Button>
           }
         >
           Thanks. Check your email to verify the submission. Once verified, an admin reviews and approves it.

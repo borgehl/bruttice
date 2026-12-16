@@ -13,7 +13,7 @@ up:
 	docker compose up --build
 
 # The stack with example venues and events, on http://localhost:8080.
-# Sign in at /admin as admin@example.com / demo-password. The data persists
+# Sign in at /admin as a@b.c / pass. The data persists
 # between runs, use `make clean` to start over.
 up-demo:
 	$(DEMO) up --build

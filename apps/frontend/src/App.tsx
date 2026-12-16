@@ -18,6 +18,7 @@ import AboutPage from './pages/AboutPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import AdminAddEventPage from './pages/AdminAddEventPage';
+import AdminFlyerPage from './pages/AdminFlyerPage';
 import VerifyEventPage from './pages/VerifyEventPage';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ContactPage from './pages/ContactPage';
@@ -65,6 +66,7 @@ function App() {
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/admin/add-event" element={<AdminAddEventPage />} />
+            <Route path="/admin/add-from-flyer" element={<AdminFlyerPage />} />
             <Route path="/admin/settings" element={<AdminSettingsPage />} />
             <Route path="/admin/config" element={<AdminConfigPage />} />
             <Route path="/admin/sponsors" element={<AdminSponsorsPage />} />
