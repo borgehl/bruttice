@@ -4,6 +4,7 @@ import { fetchVisitorStats } from '../services/api';
 import { useAdminSession } from '../hooks/useAdminSession';
 import type { VisitorStats } from '../types/event';
 import Page from '../components/ui/Page';
+import Button from '../components/ui/Button';
 import InlineError from '../components/ui/InlineError';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import AdminSubHeader from '../components/features/AdminSubHeader';
@@ -68,17 +69,9 @@ export default function AdminVisitorsPage() {
     <Page title="Visitors" subtitle="Only visitors who accepted cookies are counted." subheader={<AdminSubHeader current="/admin/visitors" />}>
       <div role="group" aria-label="Time range" className="mb-4 flex gap-2">
         {RANGES.map((range) => (
-          <button
-            key={range}
-            type="button"
-            aria-pressed={range === days}
-            onClick={() => setDays(range)}
-            className={`font-label h-9 cursor-pointer rounded-control border px-3 text-sm font-semibold ${
-              range === days ? 'border-accent text-text' : 'border-border text-text-muted hover:text-text'
-            }`}
-          >
+          <Button key={range} size="sm" selected={range === days} aria-pressed={range === days} onClick={() => setDays(range)}>
             {range}d
-          </button>
+          </Button>
         ))}
       </div>
 

@@ -3,9 +3,9 @@ import type { ConfigAge } from '../../../types/config';
 import { changeAdminConfig } from '../../../services/api';
 import { count } from '../../../utils/config';
 import { fieldClass } from '../../ui/Field';
+import Button from '../../ui/Button';
 import EmptyState from '../../ui/EmptyState';
 import { AddForm, ChangeStatus, List, Meta, RenameForm, Row } from './shared';
-import { dangerButtonClass, smallButtonClass } from './styles';
 import { useChanger } from './useChanger';
 
 interface AgeValueProps {
@@ -77,18 +77,18 @@ export default function AgesPanel({ ages, reload }: AgesPanelProps) {
                       <span className="text-sm font-medium text-text">{age.name}</span> <Meta>age {age.value} · {count(age.events, 'event')}</Meta>
                     </span>
                     <span className="flex gap-2">
-                      <button type="button" onClick={() => setEditing({ id: age.id, value: String(age.value) })} className={smallButtonClass}>
+                      <Button size="sm" onClick={() => setEditing({ id: age.id, value: String(age.value) })}>
                         Edit
-                      </button>
-                      <button
-                        type="button"
+                      </Button>
+                      <Button
+                        variant="danger"
+                        size="sm"
                         disabled={others.length === 0}
                         title={others.length === 0 ? 'At least one age group has to stay' : undefined}
                         onClick={() => setDeleting(deleting?.id === age.id ? null : { id: age.id, replacementId: others[0]?.id ?? 0 })}
-                        className={dangerButtonClass}
                       >
                         Delete
-                      </button>
+                      </Button>
                     </span>
                   </div>
                 )}
@@ -121,21 +121,21 @@ export default function AgesPanel({ ages, reload }: AgesPanelProps) {
                       </p>
                     )}
                     <div className="flex gap-2">
-                      <button
-                        type="button"
+                      <Button
+                        variant="danger"
+                        size="sm"
                         disabled={changer.busy}
                         onClick={() => {
                           const query = age.events > 0 ? `?replacementId=${deleting.replacementId}` : '';
                           const to = others.find((a) => a.id === deleting.replacementId)?.name;
                           void changer.run(() => changeAdminConfig('DELETE', `ages/${age.id}${query}`), to).then((ok) => ok && setDeleting(null));
                         }}
-                        className={dangerButtonClass}
                       >
                         Delete age group
-                      </button>
-                      <button type="button" onClick={() => setDeleting(null)} className={smallButtonClass}>
+                      </Button>
+                      <Button size="sm" onClick={() => setDeleting(null)}>
                         Cancel
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}

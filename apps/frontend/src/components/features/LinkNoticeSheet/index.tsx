@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { saveSkipLinkNotice, useLinkNoticeStore } from '../../../store/linkNotice';
 import { useDialog } from '../../../hooks/useDialog';
+import Button from '../../ui/Button';
+import { buttonClass } from '../../ui/Button/buttonClass';
 
 // Shown once for every outbound event link, until someone ticks "Don't show this again".
 export default function LinkNoticeSheet() {
@@ -41,13 +43,9 @@ function Sheet({ url }: { url: string }) {
           Don&apos;t show this again
         </label>
         <div className="flex gap-2.5">
-          <button
-            type="button"
-            onClick={close}
-            className="font-label h-12 flex-1 cursor-pointer rounded-control border border-border text-sm font-semibold text-text-muted"
-          >
+          <Button size="lg" onClick={close} className="flex-1">
             Cancel
-          </button>
+          </Button>
           <a
             href={url}
             target="_blank"
@@ -57,7 +55,7 @@ function Sheet({ url }: { url: string }) {
               if (skipNext) saveSkipLinkNotice();
               close();
             }}
-            className="font-label chamfer flex h-12 flex-1 items-center justify-center rounded-control bg-accent text-sm font-semibold text-accent-ink hover:text-accent-ink"
+            className={`${buttonClass({ variant: 'primary', size: 'lg' })} flex-1`}
           >
             Open
           </a>

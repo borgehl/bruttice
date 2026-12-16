@@ -4,7 +4,8 @@ import { updateAdminSettings, type AdminNotifications } from '../services/api';
 import { useAuthStore } from '../store/auth';
 import { useAdminSession } from '../hooks/useAdminSession';
 import Page from '../components/ui/Page';
-import Field, { fieldClass, primaryButtonClass } from '../components/ui/Field';
+import Field, { fieldClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
 import InlineError from '../components/ui/InlineError';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import { describeSubmitError } from '../utils/loadError';
@@ -121,9 +122,9 @@ export default function AdminSettingsPage() {
           {saved ? 'Saved.' : ''}
         </p>
 
-        <button type="submit" disabled={saving} className={primaryButtonClass}>
+        <Button type="submit" variant="primary" size="lg" full disabled={saving}>
           {saving ? 'Saving...' : 'Save'}
-        </button>
+        </Button>
         <p className="text-center text-sm">
           <Link to="/admin">Back to the dashboard</Link>
         </p>

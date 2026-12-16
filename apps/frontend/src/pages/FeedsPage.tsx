@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Page from '../components/ui/Page';
-import { ghostButtonClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
+import { buttonClass } from '../components/ui/Button/buttonClass';
 import { feedUrl } from '../utils/feeds';
 
 const feeds = [
@@ -51,15 +52,11 @@ export default function FeedsPage() {
                   aria-label={`${feed.type} feed URL`}
                   value={url}
                   onFocus={(event) => event.currentTarget.select()}
-                  className="font-data h-10 min-w-0 flex-1 rounded-control border border-border bg-raised px-3 text-xs text-text"
+                  className="font-data h-11 min-w-0 flex-1 rounded-control border border-border bg-raised px-3 text-xs text-text"
                 />
-                <button
-                  type="button"
-                  onClick={() => copyFeedUrl(feed.key, url)}
-                  className="font-label h-10 min-w-[72px] cursor-pointer rounded-control border border-accent px-3 text-sm font-semibold text-accent hover:text-accent-hover"
-                >
+                <Button variant="outline" onClick={() => copyFeedUrl(feed.key, url)} className="min-w-[72px]">
                   {copiedFeed === feed.key ? 'Copied' : 'Copy'}
-                </button>
+                </Button>
               </div>
             </li>
           );
@@ -71,7 +68,7 @@ export default function FeedsPage() {
         <p className="mb-3 text-sm text-text-muted">
           Want only some events? Create a filter, then open Feeds from the calendar to copy its feed link.
         </p>
-        <Link to="/filter" className={`${ghostButtonClass} hover:text-accent-hover`}>
+        <Link to="/filter" className={buttonClass({ variant: 'outline', size: 'lg', full: true })}>
           Create custom filter
         </Link>
       </section>

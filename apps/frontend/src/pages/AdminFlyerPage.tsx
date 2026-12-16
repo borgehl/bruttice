@@ -8,7 +8,8 @@ import AddEventForm, { type AddEventFormData } from '../components/features/AddE
 import Page from '../components/ui/Page';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import InlineError from '../components/ui/InlineError';
-import { fieldClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
+import { buttonClass } from '../components/ui/Button/buttonClass';
 import { shrinkFlyer } from '../utils/flyer';
 import { readImage } from '../utils/sponsor';
 
@@ -109,10 +110,14 @@ export default function AdminFlyerPage() {
     return (
       <Page title="Add from flyer" subtitle="Upload a flyer, then add its events while you read it." subheader={subheader}>
         {error && <InlineError message={error} className="mb-5" />}
-        <label htmlFor="flyer" className="mb-1.5 block text-[13px] font-medium text-text-muted">
-          Flyer image
+        {/* the browser's own file button can't be themed, so the input is hidden and its label is the button */}
+        <label
+          htmlFor="flyer"
+          className={`${buttonClass({ variant: 'outline', size: 'lg', full: true })} has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent has-disabled:cursor-not-allowed has-disabled:opacity-50`}
+        >
+          Choose flyer image
+          <input type="file" id="flyer" accept="image/*" onChange={handleFile} disabled={reading} className="sr-only" />
         </label>
-        <input type="file" id="flyer" accept="image/*" onChange={handleFile} disabled={reading} className={fieldClass} />
         {reading && <LoadingBlock label="Reading the picture" />}
       </Page>
     );
@@ -124,14 +129,9 @@ export default function AdminFlyerPage() {
       subheader={subheader}
       flush
       action={
-        <button
-          type="button"
-          onClick={handleReplace}
-          disabled={saving}
-          className="font-label h-9 shrink-0 cursor-pointer rounded-control border border-border px-3 text-sm font-semibold text-text-muted hover:text-text"
-        >
+        <Button size="sm" onClick={handleReplace} disabled={saving} className="shrink-0">
           Upload another flyer
-        </button>
+        </Button>
       }
     >
       {/* the flyer and the form scroll apart, so the flyer stays in view: above on a phone, to the left from tablet size */}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { postVisitorConsent } from '../../../services/api';
+import Button from '../../ui/Button';
 
 const CONSENT_KEY = 'tracking-consent';
 
@@ -55,20 +56,12 @@ export default function CookieBanner() {
         </Link>
       </p>
       <div className="flex gap-2.5 md:w-72 md:shrink-0">
-        <button
-          type="button"
-          onClick={handleDecline}
-          className="font-label h-12 flex-1 cursor-pointer rounded-control border border-border text-sm font-semibold text-text-muted"
-        >
+        <Button size="lg" onClick={handleDecline} className="flex-1">
           Decline
-        </button>
-        <button
-          type="button"
-          onClick={handleAccept}
-          className="font-label chamfer h-12 flex-1 cursor-pointer rounded-control bg-accent text-sm font-semibold text-accent-ink"
-        >
+        </Button>
+        <Button variant="primary" size="lg" onClick={handleAccept} className="flex-1">
           Accept
-        </button>
+        </Button>
       </div>
     </section>
   );

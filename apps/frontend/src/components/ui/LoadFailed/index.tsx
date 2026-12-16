@@ -1,6 +1,6 @@
 import type { LoadError } from '../../../utils/loadError';
 import StatusScreen from '../StatusScreen';
-import { primaryButtonClass } from '../Field';
+import Button from '../Button';
 
 interface LoadFailedProps {
   error: LoadError;
@@ -14,9 +14,9 @@ export default function LoadFailed({ error, onRetry }: LoadFailedProps) {
       kind="error"
       title={error.title}
       action={
-        <button type="button" onClick={onRetry} className={primaryButtonClass}>
+        <Button variant="primary" size="lg" full onClick={onRetry}>
           Try again
-        </button>
+        </Button>
       }
     >
       {error.message}

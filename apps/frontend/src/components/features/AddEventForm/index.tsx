@@ -6,7 +6,8 @@ import EditableCurrencyField from '../../ui/EditableCurrencyField';
 import Chip from '../../ui/Chip';
 import InlineError from '../../ui/InlineError';
 import { toLoadError } from '../../../utils/loadError';
-import { fieldClass, primaryButtonClass } from '../../ui/Field';
+import { fieldClass } from '../../ui/Field';
+import Button from '../../ui/Button';
 import { displayAge } from '../../../utils/age';
 import { displayTag } from '../../../utils/tag';
 import { hasDraft, nextEventForm, type AddEventFormData } from '../../../utils/eventForm';
@@ -318,13 +319,9 @@ export default function AddEventForm({ isAdmin = false, onSubmit, onLoadError, i
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className={primaryButtonClass}
-        >
+        <Button type="submit" variant="primary" size="lg" full disabled={submitting}>
           {submitting ? 'Submitting...' : isAdmin ? 'Submit' : 'Submit event'}
-        </button>
+        </Button>
       </form>
     </>
   );

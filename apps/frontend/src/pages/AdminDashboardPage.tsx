@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Page from '../components/ui/Page';
+import Button from '../components/ui/Button';
 import AdminDashboardDaySection from '../components/features/AdminDashboardDaySection';
 import AdminIngestRuns from '../components/features/AdminIngestRuns';
 import AdminInbox from '../components/features/AdminInbox';
@@ -121,13 +122,9 @@ export default function AdminDashboardPage() {
     <Page
       title="Admin"
       action={
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="font-label h-9 cursor-pointer rounded-control border border-border px-3 text-sm font-semibold text-text-muted hover:text-text"
-        >
+        <Button size="sm" onClick={handleLogout}>
           Logout
-        </button>
+        </Button>
       }
       subheader={
         <AdminSubHeader

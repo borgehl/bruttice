@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import type { ConfigChange } from '../../../types/config';
-import { smallButtonClass, solidButtonClass } from './styles';
 import type { Changer } from './useChanger';
+import Button from '../../ui/Button';
 import InlineError from '../../ui/InlineError';
 import Spinner from '../../ui/Spinner';
 import { fieldClass } from '../../ui/Field';
@@ -53,9 +53,9 @@ export function AddForm({ label, placeholder, changer, onAdd, children }: AddFor
         />
       </div>
       {children}
-      <button type="submit" disabled={changer.busy || !name.trim()} className={`${solidButtonClass} h-11`}>
+      <Button type="submit" variant="primary" disabled={changer.busy || !name.trim()}>
         {changer.busy ? <Spinner size="sm" /> : 'Add'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -99,12 +99,12 @@ export function RenameForm({ label, initial, changer, onSave, onDone, children }
         />
       </div>
       {children}
-      <button type="submit" disabled={changer.busy} className={solidButtonClass}>
+      <Button type="submit" variant="primary" size="sm" disabled={changer.busy}>
         Save
-      </button>
-      <button type="button" onClick={onDone} className={smallButtonClass}>
+      </Button>
+      <Button size="sm" onClick={onDone}>
         Cancel
-      </button>
+      </Button>
     </form>
   );
 }

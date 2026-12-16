@@ -3,7 +3,9 @@ import { Link, Navigate } from 'react-router-dom';
 import { sendContactMessage } from '../services/api';
 import { useSiteStore } from '../store/site';
 import Page from '../components/ui/Page';
-import Field, { fieldClass, primaryButtonClass } from '../components/ui/Field';
+import Field, { fieldClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
+import { buttonClass } from '../components/ui/Button/buttonClass';
 import InlineError from '../components/ui/InlineError';
 import StatusScreen from '../components/ui/StatusScreen';
 import { describeSubmitError } from '../utils/loadError';
@@ -47,7 +49,7 @@ export default function ContactPage() {
           kind="success"
           title="Message sent"
           action={
-            <Link to="/" className={`${primaryButtonClass} hover:text-accent-ink`}>
+            <Link to="/" className={buttonClass({ variant: 'primary', size: 'lg', full: true })}>
               Back to the calendar
             </Link>
           }
@@ -115,9 +117,9 @@ export default function ContactPage() {
           />
         </div>
 
-        <button type="submit" disabled={sending} className={primaryButtonClass}>
+        <Button type="submit" variant="primary" size="lg" full disabled={sending}>
           {sending ? 'Sending...' : 'Send message'}
-        </button>
+        </Button>
       </form>
     </Page>
   );

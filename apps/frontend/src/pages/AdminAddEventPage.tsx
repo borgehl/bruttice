@@ -7,7 +7,7 @@ import AddEventForm, { type AddEventFormData } from '../components/features/AddE
 import Page from '../components/ui/Page';
 import LoadingBlock from '../components/ui/LoadingBlock';
 import StatusScreen from '../components/ui/StatusScreen';
-import { ghostButtonClass } from '../components/ui/Field';
+import Button from '../components/ui/Button';
 
 export default function AdminAddEventPage() {
   const { isLoading: authLoading } = useAdminSession();
@@ -53,9 +53,9 @@ export default function AdminAddEventPage() {
           kind="success"
           title="Event added"
           action={
-            <button type="button" onClick={() => setSuccess(false)} className={ghostButtonClass}>
+            <Button variant="outline" size="lg" full onClick={() => setSuccess(false)}>
               Add another event
-            </button>
+            </Button>
           }
         >
           The event has been added successfully.
