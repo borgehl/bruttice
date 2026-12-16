@@ -5,6 +5,9 @@ cookie-salt: "demo-cookie-salt"
 
 ingest-key: "demo-ingest-key"
 
+# the example parser service, offered on the admin page "Add from flyer"
+parser-url: "http://demo-parser:8081"
+
 site:
   name: Bruttice Demo
   region: Anywhere

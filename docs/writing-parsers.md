@@ -2,7 +2,7 @@
 
 A parser service reads the events off a flyer. With one configured, the admin page **Add from flyer** offers its parsers under **Read with**. Each event it reads fills the add event form, and an admin checks it and adds it, or skips it. The service saves nothing and never posts events itself.
 
-It can be written in any language, and can be the same service as your scrapers. For Go, [`packages/go-pkg/parser`](../packages/go-pkg/parser) has the types.
+It can be written in any language, and can be the same service as your scrapers. For Go, [`packages/go-pkg/parser`](../packages/go-pkg/parser) has the types, and [`packages/go-pkg/examples/parser`](../packages/go-pkg/examples/parser/main.go) is a complete service to copy. It answers one event titled "Base Parser" for any picture, and `make up-demo` runs it.
 
 ## Setup
 
