@@ -123,6 +123,39 @@ func TestCleanUTF8String(t *testing.T) {
 	}
 }
 
+func TestFixCommonTypos(t *testing.T) {
+	tests := []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{
+			name:  "Wednesday missing its s",
+			input: "Wedneday, January 6th",
+			want:  "Wednesday, January 6th",
+		},
+		{
+			name:  "Saturday with swapped letters",
+			input: "Satruday, January 2nd",
+			want:  "Saturday, January 2nd",
+		},
+		{
+			name:  "correct spelling unchanged",
+			input: "Saturday, January 9th",
+			want:  "Saturday, January 9th",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := FixCommonTypos(tt.input)
+			if got != tt.want {
+				t.Errorf("got %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
 func TestCleanoutHTML(t *testing.T) {
 	tests := []struct {
 		name  string
