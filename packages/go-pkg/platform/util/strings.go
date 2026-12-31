@@ -50,6 +50,7 @@ func CleanoutHTML(s string) string {
 
 var commonTypos = strings.NewReplacer(
 	"Wedneday", "Wednesday",
+	"Satruday", "Saturday",
 )
 
 // FixCommonTypos corrects known typos found in scraped source data.
